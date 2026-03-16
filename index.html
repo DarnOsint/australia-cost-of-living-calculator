@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Australia Cost of Living Calculator 2025 — Budget Planner by City</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Free Australia cost of living calculator 2025. Compare expenses in Sydney, Melbourne, Brisbane, Perth, Adelaide and more. Calculate rent, groceries, utilities, transport and the gross salary you need to afford your lifestyle." />
+  <meta name="keywords" content="australia cost of living calculator 2025, cost of living sydney melbourne brisbane, australia living expenses, cost of living perth, cost of living adelaide, australia budget planner, salary calculator australia after tax 2025, how much to earn in australia, cost of living canberra darwin hobart gold coast, australia relocation budget" />
+  <meta name="author" content="DarnOsint" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://DarnOsint.github.io/australia-cost-of-living-calculator" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Australia Cost of Living Calculator 2025" />
+  <meta property="og:description" content="Plan your Australian budget with realistic 2025 costs for 9 cities. Includes required salary calculator using ATO 2025-26 tax tables." />
+  <meta property="og:url" content="https://DarnOsint.github.io/australia-cost-of-living-calculator" />
+  <meta property="og:image" content="https://DarnOsint.github.io/australia-cost-of-living-calculator/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Australia Cost of Living Calculator 2025" />
+  <meta name="twitter:description" content="Free city-by-city budget planner for Australia. Find out how much salary you need to live comfortably in Sydney, Melbourne, Brisbane and more." />
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Australia Cost of Living Calculator 2025",
+    "url": "https://DarnOsint.github.io/australia-cost-of-living-calculator",
+    "description": "Free Australia cost of living calculator with city comparison, detailed expense breakdown, and required salary calculator using 2025-26 ATO tax tables.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-flag">🇦🇺</span>
+          <div>
+            <h1 class="site-title">Australia Cost of Living Calculator</h1>
+            <p class="site-subtitle">2025 Budget Planner by City — Salary &amp; Expense Guide</p>
+          </div>
+        </div>
+        <a href="#donate" class="donate-btn">💖 Donate</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Donate Banner -->
+    <section class="donate-banner" id="donate">
+      <div class="donate-inner">
+        <p class="donate-title">💖 Support This Free Tool</p>
+        <p class="donate-sub">If this saved you time or money, consider a small donation to keep it running and updated!</p>
+        <div class="donate-addresses">
+          <div class="donate-item">
+            <span class="donate-label">Bitcoin (BTC)</span>
+            <code class="donate-addr" id="btc-addr">bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code>
+            <button class="copy-btn" onclick="copyAddr('btc-addr', this)">Copy</button>
+          </div>
+          <div class="donate-item">
+            <span class="donate-label">Solana (SOL)</span>
+            <code class="donate-addr" id="sol-addr">DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+            <button class="copy-btn" onclick="copyAddr('sol-addr', this)">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('calculator', this)">Calculator</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('compare', this)">City Comparison</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('index', this)">Cost Index</button>
+    </nav>
+
+    <!-- ==================== CALCULATOR TAB ==================== -->
+    <section id="tab-calculator" class="tab-panel active">
+
+      <div class="calc-grid">
+
+        <!-- LEFT: Inputs -->
+        <div class="calc-inputs card">
+          <h2 class="card-title">Your Details</h2>
+
+          <!-- City & Household -->
+          <div class="form-section">
+            <h3 class="form-section-title">Location &amp; Household</h3>
+            <div class="form-row">
+              <label for="city">City</label>
+              <select id="city" onchange="onCityChange()">
+                <option value="sydney">Sydney, NSW</option>
+                <option value="melbourne">Melbourne, VIC</option>
+                <option value="brisbane">Brisbane, QLD</option>
+                <option value="perth">Perth, WA</option>
+                <option value="adelaide">Adelaide, SA</option>
+                <option value="canberra">Canberra, ACT</option>
+                <option value="darwin">Darwin, NT</option>
+                <option value="hobart">Hobart, TAS</option>
+                <option value="goldcoast">Gold Coast, QLD</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="household">Household Type</label>
+              <select id="household" onchange="onHouseholdChange()">
+                <option value="single">Single</option>
+                <option value="couple">Couple</option>
+                <option value="family">Family with Kids</option>
+              </select>
+            </div>
+            <div class="form-row" id="kids-row" style="display:none;">
+              <label for="kids">Number of Kids</label>
+              <input type="number" id="kids" min="1" max="8" value="1" onchange="calculate()" />
+            </div>
+          </div>
+
+          <!-- Rent -->
+          <div class="form-section">
+            <h3 class="form-section-title">Housing</h3>
+            <div class="form-row">
+              <label for="rent">
+                Monthly Rent / Mortgage
+                <span class="label-hint" id="rent-hint"></span>
+              </label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="rent" min="0" step="50" onchange="calculate()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Food -->
+          <div class="form-section">
+            <h3 class="form-section-title">Food</h3>
+            <div class="form-row">
+              <label for="groceries">Groceries (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="groceries" min="0" step="10" onchange="calculate()" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="dining">Dining Out / Takeaway (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="dining" min="0" step="10" onchange="calculate()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Utilities -->
+          <div class="form-section">
+            <h3 class="form-section-title">Utilities</h3>
+            <div class="form-row">
+              <label for="electricity">Electricity (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="electricity" min="0" step="5" onchange="calculate()" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="gas">Gas (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="gas" min="0" step="5" onchange="calculate()" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="water">Water / Council Rates (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="water" min="0" step="5" onchange="calculate()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Transport -->
+          <div class="form-section">
+            <h3 class="form-section-title">Transport</h3>
+            <div class="form-row">
+              <label for="transport-type">Primary Transport</label>
+              <select id="transport-type" onchange="onTransportChange()">
+                <option value="pt">Public Transport</option>
+                <option value="car">Own Car</option>
+                <option value="both">Both</option>
+              </select>
+            </div>
+            <div id="pt-fields">
+              <div class="form-row">
+                <label for="pt-pass">PT Monthly Pass / Opal</label>
+                <div class="input-prefix">
+                  <span>$</span>
+                  <input type="number" id="pt-pass" min="0" step="5" onchange="calculate()" />
+                </div>
+              </div>
+            </div>
+            <div id="car-fields" style="display:none;">
+              <div class="form-row">
+                <label for="car-fuel">Fuel (monthly)</label>
+                <div class="input-prefix">
+                  <span>$</span>
+                  <input type="number" id="car-fuel" min="0" step="10" onchange="calculate()" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="car-rego">Registration (monthly avg)</label>
+                <div class="input-prefix">
+                  <span>$</span>
+                  <input type="number" id="car-rego" min="0" step="5" onchange="calculate()" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="car-insurance">Car Insurance (monthly)</label>
+                <div class="input-prefix">
+                  <span>$</span>
+                  <input type="number" id="car-insurance" min="0" step="5" onchange="calculate()" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="car-service">Servicing / Maintenance (monthly avg)</label>
+                <div class="input-prefix">
+                  <span>$</span>
+                  <input type="number" id="car-service" min="0" step="5" onchange="calculate()" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Communications -->
+          <div class="form-section">
+            <h3 class="form-section-title">Communications</h3>
+            <div class="form-row">
+              <label for="internet">Internet / NBN (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="internet" min="0" step="5" onchange="calculate()" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="phone">Mobile Phone Plan (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="phone" min="0" step="5" onchange="calculate()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Health -->
+          <div class="form-section">
+            <h3 class="form-section-title">Health &amp; Insurance</h3>
+            <div class="form-row">
+              <label for="health">Private Health Insurance (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="health" min="0" step="10" onchange="calculate()" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="gym">Gym / Sports / Activities (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="gym" min="0" step="5" onchange="calculate()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Family -->
+          <div class="form-section" id="family-section" style="display:none;">
+            <h3 class="form-section-title">Family Expenses</h3>
+            <div class="form-row">
+              <label for="childcare">Childcare / Education (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="childcare" min="0" step="50" onchange="calculate()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Lifestyle -->
+          <div class="form-section">
+            <h3 class="form-section-title">Lifestyle</h3>
+            <div class="form-row">
+              <label for="entertainment">Entertainment / Subscriptions (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="entertainment" min="0" step="10" onchange="calculate()" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="clothing">Clothing / Personal Care (monthly)</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="clothing" min="0" step="10" onchange="calculate()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Savings -->
+          <div class="form-section">
+            <h3 class="form-section-title">Savings &amp; Goals</h3>
+            <div class="form-row">
+              <label for="savings">Monthly Savings Goal</label>
+              <div class="input-prefix">
+                <span>$</span>
+                <input type="number" id="savings" min="0" step="100" onchange="calculate()" />
+              </div>
+            </div>
+          </div>
+
+          <button class="reset-btn" onclick="resetDefaults()">Reset to City Defaults</button>
+        </div>
+
+        <!-- RIGHT: Results -->
+        <div class="calc-results">
+
+          <div class="card result-card">
+            <h2 class="card-title">Monthly Budget</h2>
+            <div class="result-breakdown" id="breakdown-list"></div>
+            <div class="result-total">
+              <div class="total-row">
+                <span>Total Monthly Expenses</span>
+                <span class="total-amount" id="monthly-total">$0</span>
+              </div>
+              <div class="total-row total-annual">
+                <span>Annual Total</span>
+                <span class="total-amount" id="annual-total">$0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card salary-card">
+            <h2 class="card-title">Required Gross Salary</h2>
+            <p class="salary-sub">Based on ATO 2025-26 tax brackets + 2% Medicare Levy</p>
+            <div class="salary-display">
+              <div class="salary-amount" id="gross-salary">$0</div>
+              <div class="salary-label">per year</div>
+            </div>
+            <div class="salary-breakdown">
+              <div class="salary-row">
+                <span>Gross Annual Income</span>
+                <span id="sb-gross">$0</span>
+              </div>
+              <div class="salary-row deduction">
+                <span>Income Tax</span>
+                <span id="sb-tax">-$0</span>
+              </div>
+              <div class="salary-row deduction">
+                <span>Medicare Levy (2%)</span>
+                <span id="sb-medicare">-$0</span>
+              </div>
+              <div class="salary-row net">
+                <span>Net Take-Home (annual)</span>
+                <span id="sb-net">$0</span>
+              </div>
+              <div class="salary-row net">
+                <span>Net Take-Home (monthly)</span>
+                <span id="sb-net-monthly">$0</span>
+              </div>
+            </div>
+            <div class="tax-note">
+              <p>Note: Calculation assumes Australian resident for tax purposes, no offsets applied. Add 9.5-11% superannuation on top if negotiating a package inclusive of super.</p>
+            </div>
+          </div>
+
+          <div class="card city-info-card">
+            <h2 class="card-title" id="city-info-title">Sydney — City Overview</h2>
+            <div class="city-facts" id="city-facts"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPARE TAB ==================== -->
+    <section id="tab-compare" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">Compare Two Cities Side by Side</h2>
+        <div class="compare-selectors">
+          <div class="compare-city-select">
+            <label for="compare-city-a">City A</label>
+            <select id="compare-city-a" onchange="renderComparison()">
+              <option value="sydney">Sydney, NSW</option>
+              <option value="melbourne">Melbourne, VIC</option>
+              <option value="brisbane">Brisbane, QLD</option>
+              <option value="perth">Perth, WA</option>
+              <option value="adelaide">Adelaide, SA</option>
+              <option value="canberra">Canberra, ACT</option>
+              <option value="darwin">Darwin, NT</option>
+              <option value="hobart">Hobart, TAS</option>
+              <option value="goldcoast">Gold Coast, QLD</option>
+            </select>
+          </div>
+          <div class="compare-vs">VS</div>
+          <div class="compare-city-select">
+            <label for="compare-city-b">City B</label>
+            <select id="compare-city-b" onchange="renderComparison()">
+              <option value="sydney">Sydney, NSW</option>
+              <option value="melbourne" selected>Melbourne, VIC</option>
+              <option value="brisbane">Brisbane, QLD</option>
+              <option value="perth">Perth, WA</option>
+              <option value="adelaide">Adelaide, SA</option>
+              <option value="canberra">Canberra, ACT</option>
+              <option value="darwin">Darwin, NT</option>
+              <option value="hobart">Hobart, TAS</option>
+              <option value="goldcoast">Gold Coast, QLD</option>
+            </select>
+          </div>
+        </div>
+        <div id="comparison-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ==================== INDEX TAB ==================== -->
+    <section id="tab-index" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">Australia City Cost Index — Sydney = 100</h2>
+        <p class="index-sub">An index value of 85 means that city is approximately 15% cheaper than Sydney overall. Based on combined housing, food, transport, and utilities costs for a single-person household.</p>
+        <div id="cost-index-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Australia Cost of Living Calculator 2025 &mdash; Data based on publicly available sources including Domain, REA Group, AER, ATO, and state government fare schedules. For guidance only; always verify current prices locally.</p>
+      <p>Built by <strong>DarnOsint</strong> &mdash; <a href="https://github.com/DarnOsint/australia-cost-of-living-calculator" target="_blank" rel="noopener">GitHub</a> &mdash; MIT License</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
